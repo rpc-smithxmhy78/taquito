@@ -11,8 +11,8 @@ export class ContractToken extends Token {
     super(val, idx, fac);
   }
 
-  public Execute() {
-    return '';
+  public Execute(val: any): { [key: string]: any } {
+    return val.string;
   }
 
   public ExtractSchema() {
