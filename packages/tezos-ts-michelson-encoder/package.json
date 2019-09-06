@@ -2,7 +2,12 @@
   "name": "@tezos-ts/michelson-encoder",
   "version": "0.0.0",
   "description": "converts michelson data and types into convenient JS/TS objects",
-  "keywords": ["tezos", "blockchain", "michelson", "smart-contract"],
+  "keywords": [
+    "tezos",
+    "blockchain",
+    "michelson",
+    "smart-contract"
+  ],
   "main": "dist/tezos-ts-michelson-encoder.umd.js",
   "module": "dist/tezos-ts-michelson-encoder.es5.js",
   "typings": "dist/types/tezos-ts-michelson-encoder.d.ts",
@@ -59,8 +64,7 @@
   },
   "dependencies": {
     "bignumber.js": "^9.0.0",
-    "bs58check": "^2.1.2",
-    "buffer": "^5.2.1"
+    "@tezos-ts/utils": "^4.0.0-alpha.3"
   },
   "devDependencies": {
     "@types/jest": "^23.3.2",
