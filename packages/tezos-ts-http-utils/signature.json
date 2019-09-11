@@ -6,27 +6,27 @@
         "files": [
           {
             "path": "dist/tezos-ts-http-utils.es5.js",
-            "sha512": "b7a9fa55178d8a0fc799206937f2f71ca3bdda1fc88987758296bc280bfe6c73c65b78f27158c0b8220b627b53626636577e47a76b6f224ec7ff841a1bdbe10b"
+            "sha512": "aa45384010f3c6e0990be2d664b22e616a219a2382431c680b96d81bca03d0bd4b3285e3cb0bc785b2eaaf2752d5d2c0096014507b45c8b240a94c5ac99b8a4f"
           },
           {
             "path": "dist/lib/tezos-ts-http-utils.js",
-            "sha512": "fe7cfb6e8e05e40892378dc86f177ded0a9e7b2daf7f57a41e1db603b44f4d9cb6433e7c9314631fccacb6d94ecc8eced105a9adfdf1bde50183126c751f4e37"
+            "sha512": "54dfa23a6b7eedb7964962a2bd95bb67b9d6fc846af618eaafaa20a148c7f644adfd6be40d32a4bb4a48cf80be4ad80a67828764db07e80aa2cf50fccfcb0563"
           },
           {
             "path": "dist/tezos-ts-http-utils.umd.js",
-            "sha512": "879f99f52db8270e1a3ac150c2668160be0eee02b9cdb49a74de9d6199ea3e0e3ae223b9d58d5ff0bac6b6ea7f32b7487e101f427ab2ee87daafb3f05596f6a6"
+            "sha512": "0c370191a53474438925692a592e95106044eeed12832ad899e5a6c279203a0d8d372c379bf0a65cc441e6c9a878d4594d3d23e8e77287366daa8c106dba0fdf"
           },
           {
             "path": "dist/tezos-ts-http-utils.es5.js.map",
-            "sha512": "7b5cade83d2dd4f1939bd1566195807c873cf27e83028d1ac1f3505c18d294613e05a1b9d21f8c0073e65fc71656d93137619eebef1163d4ef3394f8c7e955bb"
+            "sha512": "fb795af8417c72116782ce924f5400f3d373824e29acec507854ab777b93d1136248b57392613e65ec189e28cdbeb304ae4feec6eaaf54e125c7b02f3078b3b6"
           },
           {
             "path": "dist/lib/tezos-ts-http-utils.js.map",
-            "sha512": "b7ce62e2bcf03660f15be9c59da219a0c3dc67def3171e2e4e2fa1a2b7a3186e4e257a2c0f52d1b6616126be6b4ebfc700d86f65cb82dc3ab32a421a74ee7985"
+            "sha512": "c822947deac2a6b600e87a72776114b78cc835427fefcb4447ae8c265fc5e36be998704e222abdeb438b2c3a52457ec68bdf37d6b021a4ce84ff04abac0b0a9a"
           },
           {
             "path": "dist/tezos-ts-http-utils.umd.js.map",
-            "sha512": "b4282b100cb7d1a912e2e315958bb40690aa099f46163cd966397e323f02ef1ddfcec6ed9dd29702eb9b12dcf3bcb4a4a4e5a717419bf615ff8224bc8d39dbb6"
+            "sha512": "508e4c2a6fddbf5b18e3e4184ed4a158bb8f7f5cfce0435a07ca29d361e20e29c371132d3500d90d4a7602b93ef0792babecc4f744ebb44849d2d83f9c13db65"
           },
           {
             "path": "dist/types/tezos-ts-http-utils.d.ts",
@@ -66,7 +66,7 @@
           "typings",
           "version"
         ],
-        "sha512": "3ae0feba257d21d69df19a122fa7c97a218a42ffdcc69f3c8c368d376d2b238df66ff88f0acb6c95e4626137e1cdfd4e95000bf0dc4168fd0736164ae9d1599a"
+        "sha512": "83d6af4fc1e9db107da29e2370965ed225c9275f69cafef348aeb2340d7606f050fa7f6467fe9920e3ef92df1fcd7eb5a86c1892336d9c1836ce5dca8a174277"
       }
     },
     {
@@ -74,7 +74,7 @@
       "value": {
         "packageJson": {
           "name": "@tezos-ts/http-utils",
-          "version": "4.0.0-beta.1",
+          "version": "4.0.0-beta.2",
           "description": "",
           "keywords": [],
           "main": "dist/tezos-ts-http-utils.umd.js",
@@ -163,5 +163,5 @@
       }
     }
   ],
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJdcsWFCRAD9Qy5GYHsngAA1C4QADOFfK5MPCj0h3QnfTpQibqF\n3EDsQXpRPy1K2ky3+26awG65sRnutl1yhGEqGq1yQiELcuykprWBj8Bxwm/7ph5K\nJ1aWAoathPteaRjopR63KfQfvW6JOOmV0UNqEKmrNkM1rWzvTMbIOhvZ/aH37WJ0\njHgaLmxWmzinLrzA3KbIaMitTVdEkcTyHlZ08q6oDWEj7eK9ox/lY52gqei08uyA\nosVbJXrKWSy/AT6Wuk8dnakAPydFEeL0oF8LsFrLQatv9wyjg8oSM3IPdTSUsffx\nbF8u4hudnjAknYykDlxt7dmHjg/SPtg4+4I7dz0I1SAxGHPsc3KIuUlK7sAztyhm\nwBXa1HH7PTbAn7QPY/3ZrGebzfgMYcYXTLKxlngzFtsICheXEzhqI7Jpm4SBTJZW\nVcdCBPp13hLetSGMDoJJmWUxomnADYG44pFVKNHiZO6+BNShWp7ZGSZe/xTRRRrG\nNm/aYZrMX2BgvB3H27+TgWkT3MldYzbcIXgM4Yc/QyNsR4LqItSngmZYzF9EXmwK\n3pXae6JqBo+dZbUltsAquWJ6lIIq4lUO9LyJpy8jCdLfPj7xQqVjXafefIKODstR\nWOSXaQU48lELeGvVOzci585ww0Czt07M1HkvHqWzC/T3n39FPh/rS7U9SHGM76lg\nE3n4J+HW1BcNxyVDiGqc\n=lacr\n-----END PGP SIGNATURE-----\n"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJdeVAlCRAD9Qy5GYHsngAAd5cQAH5KWJYLeBV6EULw3dbCEzUj\nB4xnVQMmYCdgtp9q5s5navqRUkm6mIHGH/sEOK3xjC322dWqn1ufnztI7+uDjh5N\nx9ZejhVNfsesIBW3iEi4yS3s7yuHPLUYhv6T6zc3MOfHInowO+lG/sY91UM9SJmE\nbw1Pa20lgMB9SptJozsobQ6KGhQGTQHTyT3vVr/deMPJnq+u1mEvGAVu+Qvc0p6J\nBVLAMH+jyteEd3VwwniJovMHIsEME3Hk+iK3gDmVSt4apbmxiT+EI1hxyOlNUJ20\nJRG5MswK18Df+KRNavwyNpLUoVb3n8YTPYTD8MNqVX9288z6Bs3IYgQUzuOgb0x9\nhjBlU4z+T+DfhwGJ7vGXI1IHnugAl4PcN0dTZIDh/hxhhgWhfnIYrVmLUAoHLILZ\npWAYVhC0c10Cy+QkoDa06gkCDdNcbs6L04x+WMNYsSHnE+NQn7fZWnFTWc01raXJ\n8qoraVZX1bZ6KKE+LqYVtIiISKeLr98ui/LGfrY700SyLkuqL+1Q9Z2R8IYOjYXi\nw+V36MfLnJapxeFeZ6ZKiimXUw/9w+wpkj3IPHQCjzE1EobsUHt8nNU8MiwBEOG/\n3o0XIZ+NYo6FHmTnH4skX4LvgktZjvyX31lXKOC0BpMnVLo9HdPOFuzFmDYN7tFG\nij6FIpLYYixK8zHJ6+0F\n=DaG8\n-----END PGP SIGNATURE-----\n"
 }
