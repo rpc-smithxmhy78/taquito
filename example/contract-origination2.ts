@@ -1,5 +1,5 @@
 import { Tezos } from '@taquito/taquito';
-
+import { ligoSample } from '../integration-tests/data/ligo-simple-contract'
 const provider = 'https://alphanet-node.tzscan.io';
 
 async function example() {
