@@ -1,0 +1,185 @@
+{
+  "entries": [
+    {
+      "entry": "files/v1alpha2",
+      "value": {
+        "files": [
+          {
+            "path": "dist/lib/errors.js",
+            "sha512": "2992876269a753670df6372fd807568e77cde1e0fc2dbd69a8e2277a85bb7116df929286588222f84a20d406e63681fc0a6aa7455430588e251bf1c99e6ec9aa"
+          },
+          {
+            "path": "dist/taquito-remote-signer.es5.js",
+            "sha512": "1e159bd405940258a06de74db54d84c295ac87570860ff9be3705cf48ce0316eab3203b4424661361d4653ff71053918b8cc9610f3d12b6e17fc3f0f8e0d306b"
+          },
+          {
+            "path": "dist/lib/taquito-remote-signer.js",
+            "sha512": "ce560bda28d8585ec8dc6a0ad1d615e936cad4e1ebad2746c657f983235e466bf04116dc28568c72e360cb3f2cb02313cfdc490246830cc0946286a8561e1b4a"
+          },
+          {
+            "path": "dist/taquito-remote-signer.umd.js",
+            "sha512": "b13ad5fd128c44051f0fed3c3023c4eb1f9c9472721342e02a15e366853247bf30fd8b0ca0f8bbcf3ea7d22e2dab1bebeb55dfd6ea166c22b72565b2a297174f"
+          },
+          {
+            "path": "dist/lib/errors.js.map",
+            "sha512": "54752a47345e1e85718437965c8b761f0e54062e989702b6e5826ea405256dcb47d5f79fdfaf6b85e695e7cbd0a30edf06d7917ca47d404bee0446c7abe12b1d"
+          },
+          {
+            "path": "dist/taquito-remote-signer.es5.js.map",
+            "sha512": "42649e5534ec8b065e8bfc443ad20fe537e9eab906d9f5a849d3ca4b4658f50726d96de84c64c8d913fcf1a8e6b629dbb29bc8733a02fa066a8499203db1beba"
+          },
+          {
+            "path": "dist/lib/taquito-remote-signer.js.map",
+            "sha512": "01a4ef4b66fa818a0a7160bd7e84b754508744378be79e4985dddd7bb6e82f3c0d7cb68843f82e430100e894207387d268636a451ce88933dff6ed7a47925e4f"
+          },
+          {
+            "path": "dist/taquito-remote-signer.umd.js.map",
+            "sha512": "f6478fde24c1f43875685a76446a82e6463c498a66c187c67615756ad4cf30184192893c3a48c6971b1f2f227000f23a7ab5fa1bf4e7ff45b8904f5c26e2e987"
+          },
+          {
+            "path": "dist/types/errors.d.ts",
+            "sha512": "420fc912e7087f78e96fb40aa494c428fd405910c5d4ee718d0ba038abb46539ff0a3c1d9525f5de0a45ed3ff932e60bef0503dc83f9eac78d12f44faadf7a47"
+          },
+          {
+            "path": "dist/types/taquito-remote-signer.d.ts",
+            "sha512": "bbc4a0a79ddce9d4aaaeb428ebc162feae2e313c7d91e28e14db323e71f40918b75475eb6df49bafafd2b16d0aa6b726c79fbe2f6abe985488feac8aefb3a003"
+          }
+        ]
+      }
+    },
+    {
+      "entry": "identity/v1alpha2",
+      "value": {
+        "identity": {
+          "keybaseUser": "simrob"
+        }
+      }
+    },
+    {
+      "entry": "npmCompatiblePackageJson/v1alpha2",
+      "value": {
+        "packageJsonProperties": [
+          "author",
+          "dependencies",
+          "description",
+          "devDependencies",
+          "engines",
+          "files",
+          "jest",
+          "keywords",
+          "license",
+          "lint-staged",
+          "main",
+          "module",
+          "name",
+          "publishConfig",
+          "repository",
+          "scripts",
+          "typings",
+          "version"
+        ],
+        "sha512": "0d196bb09f93757cd0865e1e3fc43379843493d455a28da704ba9fcee1ba47abf3c12879ce3af195655c0ad6b12dbcf8b791bf11b405850cd9808cc80deb73b2"
+      }
+    },
+    {
+      "entry": "packageJson/v1alpha2",
+      "value": {
+        "packageJson": {
+          "name": "@taquito/remote-signer",
+          "version": "5.2.0-beta.0",
+          "description": "Remote signer provider",
+          "keywords": [
+            "tezos",
+            "blockchain"
+          ],
+          "main": "dist/taquito-remote-signer.umd.js",
+          "module": "dist/taquito-remote-signer.es5.js",
+          "typings": "dist/types/taquito-remote-signer.d.ts",
+          "files": [
+            "signature.json",
+            "dist"
+          ],
+          "publishConfig": {
+            "access": "public"
+          },
+          "author": "Simon Boissonneault-Robert <simon@ecadlabs.com>",
+          "repository": {
+            "type": "git",
+            "url": ""
+          },
+          "license": "MIT",
+          "engines": {
+            "node": ">=6.0.0"
+          },
+          "scripts": {
+            "lint": "tslint  --project tsconfig.json -t codeFrame 'src/**/*.ts' 'test/**/*.ts'",
+            "precommit": "lint-staged",
+            "prebuild": "rimraf dist",
+            "build": "tsc --project ./tsconfig.prod.json --module commonjs && rollup -c rollup.config.ts ",
+            "start": "rollup -c rollup.config.ts -w"
+          },
+          "lint-staged": {
+            "{src,test}/**/*.ts": [
+              "prettier --write",
+              "tslint --fix",
+              "git add"
+            ]
+          },
+          "jest": {
+            "transform": {
+              ".(ts|tsx)": "ts-jest"
+            },
+            "testEnvironment": "node",
+            "testRegex": "(/__tests__/.*|\\.(test|spec))\\.(ts|tsx|js)$",
+            "moduleFileExtensions": [
+              "ts",
+              "tsx",
+              "js"
+            ],
+            "coveragePathIgnorePatterns": [
+              "/node_modules/",
+              "/test/"
+            ],
+            "collectCoverageFrom": [
+              "src/**/*.{js,ts}"
+            ]
+          },
+          "dependencies": {
+            "@taquito/http-utils": "^5.2.0-beta.0",
+            "@taquito/utils": "^5.2.0-beta.0",
+            "typedarray-to-buffer": "^3.1.5"
+          },
+          "devDependencies": {
+            "@taquito/taquito": "^5.2.0-beta.0",
+            "@types/jest": "^23.3.2",
+            "@types/node": "^10.14.13",
+            "@types/ws": "^6.0.3",
+            "colors": "^1.3.2",
+            "coveralls": "^3.0.2",
+            "cross-env": "^5.2.0",
+            "jest": "^24.8.0",
+            "jest-config": "^24.8.0",
+            "lint-staged": "^8.0.0",
+            "lodash.camelcase": "^4.3.0",
+            "prettier": "^1.14.3",
+            "prompt": "^1.0.0",
+            "replace-in-file": "^3.4.2",
+            "rimraf": "^2.6.2",
+            "rollup": "^1.20.1",
+            "rollup-plugin-json": "^4.0.0",
+            "rollup-plugin-sourcemaps": "^0.4.2",
+            "rollup-plugin-typescript2": "^0.22.1",
+            "shelljs": "^0.8.3",
+            "ts-jest": "^23.10.2",
+            "ts-node": "^7.0.1",
+            "tslint": "^5.11.0",
+            "tslint-config-prettier": "^1.15.0",
+            "tslint-config-standard": "^8.0.1",
+            "typescript": "^3.7.2"
+          }
+        }
+      }
+    }
+  ],
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJdxIF6CRCwAkEJD2ZwqwAAy70QALATOlT03UqK5jHuwGNmSBM0\nqZBKuEZEq3bHIYrK/tewCAdTS54gehtv+RxlWtp1EK5M8vsXGeZAZmo9r1b/9wOk\nGELJwJ1Be5Z5MJZ2Dsu45z41qXdRnO/jdfRhLjIYuS6fHBOFt9/S0HTqqIHphKYM\nlnDUUem1z+OR7mzRm9ntzXqWGUqSuz51Tp6ebnKVAsYda8q7wF8xl2GjE+RJL2li\nPL/cq5s7i6FKLflNiuQE75Y9yzmHoVxPqcu2TrGQWGwD1mWMgu83F16On1mnB2Pl\nmXvrhzaCto7Dp2NRUIY1BNsVaEAyhkVzwjsmaW6EQgh/j9PJWXLQjI6CUOr9kvYv\n9ggMjvGxowdMoLJvfEflnVn/LZtBcE0l3NzEWzyHlSIf9rjv0JrWEaO5qE1hmBuR\n9piDrRxR1AnklzFgAGVM9nVAAR+PXjUYbx+6duqXAJpwwjtQSRCttCQ5rW+1xCqk\nvZkEdofdlF9/P5g6dhWsgVoWlVQCbaG0dA1+5AhAvQvcXXiS+8thkzh1yLz2jEhq\nbSnYY/w7lc83I0CtqGVb4pEzQ0gHilo+BulioBZ8jNdogUjBuIrPt+tPXBOqWUSC\n8+skTgcSr719U31m3ZufEE7rfimsCh4Iyg/i+BOv0SA+b3m7KdnYHJBl2v/TzdDa\n3Al1sIR8VG+8scy47xmP\n=Coma\n-----END PGP SIGNATURE-----\n"
+}

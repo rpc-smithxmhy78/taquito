@@ -39,7 +39,7 @@
       "entry": "identity/v1alpha2",
       "value": {
         "identity": {
-          "keybaseUser": "jevonearth"
+          "keybaseUser": "simrob"
         }
       }
     },
@@ -66,7 +66,7 @@
           "typings",
           "version"
         ],
-        "sha512": "97033bcdad197822560d5aba8212e5a7fa402decc2884fc604c875070c2c77e9ca8c8847b255ab243d730a017e4fe41e9a5b14e0d4bc6c74c3bfc08a8865e972"
+        "sha512": "8645e813a32386206fa606d7282f7f855820eac2a0d084bcf0dd7bbacc87aece9680d0ef9baca006026808afc6c73d889269a22acac6b698a95502c9f63a624c"
       }
     },
     {
@@ -74,7 +74,7 @@
       "value": {
         "packageJson": {
           "name": "@taquito/tezbridge-signer",
-          "version": "5.1.0-beta.1",
+          "version": "5.2.0-beta.0",
           "description": "Tezbridge signer provider",
           "keywords": [
             "tezos",
@@ -134,11 +134,11 @@
             ]
           },
           "dependencies": {
-            "@taquito/utils": "^5.1.0-beta.1",
+            "@taquito/utils": "^5.2.0-beta.0",
             "typedarray-to-buffer": "^3.1.5"
           },
           "devDependencies": {
-            "@taquito/taquito": "^5.1.0-beta.1",
+            "@taquito/taquito": "^5.2.0-beta.0",
             "@types/jest": "^23.3.2",
             "@types/node": "^10.14.13",
             "@types/ws": "^6.0.3",
@@ -163,11 +163,11 @@
             "tslint": "^5.11.0",
             "tslint-config-prettier": "^1.15.0",
             "tslint-config-standard": "^8.0.1",
-            "typescript": "^3.0.3"
+            "typescript": "^3.7.2"
           }
         }
       }
     }
   ],
-  "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJdsz2hCRAD9Qy5GYHsngAAHVkQACbLiO0jfXiuWDwi5juirNy5\nPruO2xTvqi2NoTPsmcPID5O0SxRqH7JU1MG12tN4HCKGQF9WH9t1IDlUGt/JXZEC\nqi4jApP3bZ+AY4rIMXC3FnRqYDH8V65SPW06DDaQUpp+rLdbgpVHFjfe1Vsmf7Gk\nfMfQyJfSJ0TGnJorQK+AILWVOaDGOlDN8AnYVA/M0Y/g5YwKrHn6gS1QSGCWz9Dg\nus+A/A6wtdp1nmr83B5flzi4fhxn1rYwekR4Ulf/z840Pc6wqiVTQrjHAikHHMnw\nFO5tiZLNt00jgcnO6YyHbxLf8I79QzyUF3mqHf1L2vUIZ7fsb3KUAFRoUuzGixih\nFkOfbCOyJcH5h+vKeMbgcNbZC7PR9e2Nf9I7z4LVeLdbTzUgVv+x+Xog9T/GP7JT\n2Z34+SmN/HYjQdyoQwekF0aESd+wydaC9t8fLfmB7Yk/zFFKYgWoimeszpcS6ZB1\nof4u1seA9o5AA8d5zeYoFetotzqTqolzsMsaB3h8wvO1IN+QJThkzODD+ZXrWsVT\n6P1Ji3ooljCuh9OxUnPGTavnXEBnPzmqrl7BQFKLVUf8JUiyW7S9tNiht3LBNpIF\nKal9A/V5uCI4rgNjsvH9LMnuBAsxDyHjZDrKnPhaR0s1pzfuoVMqfOwxlC0AfRrm\npSQ+iew63Xh+ctQ5gYeI\n=8J0i\n-----END PGP SIGNATURE-----\n"
+  "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJdxIF8CRCwAkEJD2ZwqwAAIP4QAJHyOWV6PSFRZcb3CL6tpaZY\noA1g14bLsY0y0J45/D5WyDpuVu1rHuiMi55TEDSY+0Ky9fz7/Lmjc4dlXJ7UuEgE\nMoqToPVAnGeQt7rp+ahTRvWE5mNqRx/S5d6Tq8f+LbHqxBSPk2HAgusQExk8vSB1\nb10i0wrN0udzOxvv1JdPr45NwxUdaVVC2PDD+9qvRxI0IUpfC1TXVzH2KbrBlYeS\nbuUBNGQc/jRltGnaTuj2SvaYmLhh6ArdyGYyjVpo5b6/MlsnI7aceCy+PK0brGSB\naRGpiYXb+phlG5qrMw2vw4cJJcrFwZb+RJFwio4ixYBQZha8dRBU12+lnOcH0LTw\nyovHa1WA6oF2223lCcvqjtd2BnxGX0zrA5QF/OQfFPXtn4OMNF0bUxmQINr1kkzy\nrKARz/e9gunV+00Od8oJ7hBFtq8hWSMFPBquo4kPGD3jRKFDhMZdVXNtgyP8/LyE\nLDhPiHd7gZY325ULXMVqhaJeJr2wwZodvwhKly/sNh3/Cx7zWUP/v24KAfZlrtE9\njw+cyef7FBbOUz47ywrK16ZZsBCyMxNKDOBLG3IHxHHXeHB0wITyt3AVXXaIFSCf\nRNGcziO+4/VWXYjImZbUABAFl/J3E9Lk9dT+EtL3prIRE1UzOMRj92AV5FE1JX3y\nwpVdzHwbhe8t5Zr6Z+W4\n=xU/W\n-----END PGP SIGNATURE-----\n"
 }
