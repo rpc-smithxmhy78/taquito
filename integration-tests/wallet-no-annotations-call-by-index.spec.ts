@@ -9,7 +9,7 @@ CONFIGS().forEach(({ lib, rpc, setup }) => {
       await setup()
       done()
     })
-    it('Test contract madew ith wallet API with no annotations for methods', async (done) => {
+    it('Test contract made with wallet API with no annotations for methods', async (done) => {
       // Constants to replace annotations
       const ACCOUNTS = '0';
       const BALANCE = '0';
