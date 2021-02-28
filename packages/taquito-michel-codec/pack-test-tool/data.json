@@ -1,10 +1,309 @@
 [
     {
+        "title": "address",
         "data": {
-            "string": "KT1RvkwF4F7pz1gCoxkyZrG1RkrxQy3gmFTv"
+            "string": "KT1RvkwF4F7pz1gCoxkyZrG1RkrxQy3gmFTv%foo"
         },
         "type": {
             "prim": "address"
+        }
+    },
+    {
+        "title": "chain_id (bytes)",
+        "data": {
+            "bytes": "7a06a770"
+        },
+        "type": {
+            "prim": "chain_id"
+        }
+    },
+    {
+        "title": "chain_id (base58)",
+        "data": {
+            "string": "NetXynUjJNZm7wi"
+        },
+        "type": {
+            "prim": "chain_id"
+        }
+    },
+    {
+        "title": "key",
+        "data": {
+            "string": "edpkuBknW28nW72KG6RoHtYW7p12T6GKc7nAbwYX5m8Wd9sDVC9yav"
+        },
+        "type": {
+            "prim": "key"
+        }
+    },
+    {
+        "title": "key_hash",
+        "data": {
+            "string": "tz1KqTpEZ7Yob7QbPE4Hy4Wo8fHG8LhKxZSx"
+        },
+        "type": {
+            "prim": "key_hash"
+        }
+    },
+    {
+        "title": "lambda",
+        "data": [
+            {
+                "prim": "PUSH",
+                "args": [
+                    {
+                        "prim": "nat"
+                    },
+                    {
+                        "int": "1"
+                    }
+                ]
+            },
+            {
+                "prim": "ADD"
+            }
+        ],
+        "type": {
+            "prim": "lambda",
+            "args": [
+                {
+                    "prim": "nat"
+                },
+                {
+                    "prim": "nat"
+                }
+            ]
+        }
+    },
+    {
+        "title": "signature",
+        "data": {
+            "string": "edsigthTzJ8X7MPmNeEwybRAvdxS1pupqcM5Mk4uCuyZAe7uEk68YpuGDeViW8wSXMrCi5CwoNgqs8V2w8ayB5dMJzrYCHhD8C7"
+        },
+        "type": {
+            "prim": "signature"
+        }
+    },
+    {
+        "title": "timestamp (ISO 8601)",
+        "data": {
+            "string": "2019-09-26T10:59:51Z"
+        },
+        "type": {
+            "prim": "timestamp"
+        }
+    },
+    {
+        "title": "timestamp (Unix)",
+        "data": {
+            "int": "1571659294"
+        },
+        "type": {
+            "prim": "timestamp"
+        }
+    },
+    {
+        "title": "list",
+        "data": [
+            {
+                "string": "KT1S4Kg5NCiQQ8dNtPuMXVAbJguhGLA4mGeP%foo"
+            },
+            {
+                "string": "KT1L8JQ3cq6QB8FTfK33UGYjyzf4zeLCv6g8%bar"
+            },
+            {
+                "string": "KT1D7uG1LBzie2oQ71cosLaArz46z6ppL6yn"
+            }
+        ],
+        "type": {
+            "prim": "list",
+            "args": [
+                {
+                    "prim": "address"
+                }
+            ]
+        }
+    },
+    {
+        "title": "map",
+        "data": [
+            {
+                "prim": "Elt",
+                "args": [
+                    {
+                        "int": "123"
+                    },
+                    {
+                        "string": "2019-10-25T17:00:54Z"
+                    }
+                ]
+            },
+            {
+                "prim": "Elt",
+                "args": [
+                    {
+                        "int": "456"
+                    },
+                    {
+                        "string": "2020-10-29T22:06:47Z"
+                    }
+                ]
+            },
+            {
+                "prim": "Elt",
+                "args": [
+                    {
+                        "int": "789"
+                    },
+                    {
+                        "string": "2021-02-28T20:34:55.596Z"
+                    }
+                ]
+            }
+        ],
+        "type": {
+            "prim": "map",
+            "args": [
+                {
+                    "prim": "nat"
+                },
+                {
+                    "prim": "timestamp"
+                }
+            ]
+        }
+    },
+    {
+        "title": "option (Some)",
+        "data": {
+            "prim": "Some",
+            "args": [
+                {
+                    "string": "NetXynUjJNZm7wi"
+                }
+            ]
+        },
+        "type": {
+            "prim": "option",
+            "args": [
+                {
+                    "prim": "chain_id"
+                }
+            ]
+        }
+    },
+    {
+        "title": "option (None)",
+        "data": {
+            "prim": "None"
+        },
+        "type": {
+            "prim": "option",
+            "args": [
+                {
+                    "prim": "chain_id"
+                }
+            ]
+        }
+    },
+    {
+        "title": "or (Left)",
+        "data": {
+            "prim": "Left",
+            "args": [
+                {
+                    "string": "NetXynUjJNZm7wi"
+                }
+            ]
+        },
+        "type": {
+            "prim": "or",
+            "args": [
+                {
+                    "prim": "chain_id"
+                },
+                {
+                    "prim": "string"
+                }
+            ]
+        }
+    },
+    {
+        "title": "or (Right)",
+        "data": {
+            "prim": "Right",
+            "args": [
+                {
+                    "string": "foo"
+                }
+            ]
+        },
+        "type": {
+            "prim": "or",
+            "args": [
+                {
+                    "prim": "chain_id"
+                },
+                {
+                    "prim": "string"
+                }
+            ]
+        }
+    },
+    {
+        "title": "pair",
+        "data": {
+            "prim": "Pair",
+            "args": [
+                {
+                    "string": "NetXynUjJNZm7wi"
+                },
+                {
+                    "string": "foo"
+                }
+            ]
+        },
+        "type": {
+            "prim": "pair",
+            "args": [
+                {
+                    "prim": "chain_id"
+                },
+                {
+                    "prim": "string"
+                }
+            ]
+        }
+    },
+    {
+        "title": "list of pairs",
+        "data": [
+            {
+                "prim": "Pair",
+                "args": [
+                    {
+                        "string": "NetXynUjJNZm7wi"
+                    },
+                    {
+                        "string": "foo"
+                    }
+                ]
+            }
+        ],
+        "type": {
+            "prim": "list",
+            "args": [
+                {
+                    "prim": "pair",
+                    "args": [
+                        {
+                            "prim": "chain_id"
+                        },
+                        {
+                            "prim": "string"
+                        }
+                    ]
+                }
+            ]
         }
     }
 ]
