@@ -10,6 +10,10 @@
   "main": "dist/taquito-tzip16.umd.js",
   "module": "dist/taquito-tzip16.es5.js",
   "typings": "dist/types/taquito-tzip16.d.ts",
+  "files": [
+    "signature.json",
+    "dist"
+  ],
   "publishConfig": {
     "access": "public"
   },
