@@ -1,6 +1,6 @@
 import { CONFIGS } from './config';
 
-// example of mutez underflow - showing that SUB_MUTEZ;ASSERT_SOME prevents underflow
+// TC-004: Example of mutez underflow - showing that SUB_MUTEZ;ASSERT_SOME prevents underflow
 
 CONFIGS().forEach(({ lib, rpc, setup }) => {
   const Tezos = lib;
@@ -32,21 +32,20 @@ CONFIGS().forEach(({ lib, rpc, setup }) => {
         const contract = await op.contract();
         expect(await contract.storage()).toBeTruthy();
 
-        console.log('contractAddress = ' + contract.address);
-
-        Tezos.wallet
+        await Tezos.wallet
           .transfer({ to: contract.address, amount: 0 })
           .send()
           .then((op) => {
             return op.confirmation().then(() => op.opHash);
           });
-
-        done();
       } catch (error: any) {
-        //expect(error.message).toContain(
-         // 'Underflowing subtraction of 0.000001 tez and 0.000002 tez'
-        //);
+        expect(error.message).toContain(
+          // why this?
+          '{"prim":"Unit"}'
+          //'Underflowing subtraction of 0.000001 tez and 0.000002 tez'
+        );
       }
+      done();
     });
   });
 });
