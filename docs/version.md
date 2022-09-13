@@ -2,6 +2,203 @@
 title: Versions
 author: Jev Bjorsell
 ---
+
+# Taquito v14.0.0-beta
+
+Note for the users of the lower level APIs: injecting more than one manager operation per block from the same account is now forbidden by Tezos in the Kathmandu protocol. You will now receive the following error message: `Error while applying operation opHash: Only one manager operation per manager per block allowed (found opHash2 with Xtez fee).` This change has no impact if you use the TezosToolkit to send operations. Waiting for the operation to be included in a block is already required before submitting another one.
+
+**Breaking changes:**
+- Be aware that if you implemented the readProvider interface, we added a new method named `getSaplingDiffByContract`.
+- We removed the context class in the constructor of the ReadAdapter class and replaced it with RpcClient.
+
+## Summary
+### Kathmandu support
+- `@taquito/taquito` - Support new operation `increase_paid_storage` on the Contract API #1767
+- `@taquito/local-forging` - Support the `increase_paid_storage` operation and the `Emit` instruction #1766 #1742
+- `@taquito/michel-codec` - Support EMIT instruction #1743
+- `@taquito/taquito` - Replace `consumed_gas` with `consumed_milligas` #1769
+- `@taquito/rpc` - Support new properties/operations for Kathmandu #1862 #1848
+- `@taquito/rpc` - Add support for `run_script_view` endpoint #1750
+
+### New features
+- Sapling package
+- `@taquito/taquito` - Added support for the `transfer_ticket` operation #1680
+
+### Bug fixes
+- `@taquito/michelson-encoder` - Display contract storage properly when it contains a `ticket` inside a `map` #1762
+- `@taquito/michelson-encoder` - `Schema.generateSchema()` fails for `sapling_transaction_deprecated` #1763
+- `@taquito/michel-codec`- Fixed comb pairs unpacking #1471
+
+### Improvement
+- `@taquito/http-utils` - Added request info to the `HttpRequestFailed` error #1091
+- `@taquito/taquito` - Retrieve contract addresses from batched operation #1661
+- `@taquito/michelson-encoder` - Accept hex prefixed with 0x as well #1624
+- `@taquito/taquito` - Use the new `run_script_view` endpoint to execute on chain views #1750
+
+### Documentation
+- Added documentation feedback to Taquito website #1732
+- Fixed live code example - try temple wallet was getting an error about bad parameters #1698
+- Added documentation on TORU deposit/withdrawals: https://tezostaquito.io/docs/next/tx_rollups
+- Added links to commercial nodes (submit a PR if some are missing): https://tezostaquito.io/docs/next/rpc_nodes/
+
+### Testing
+- Emptying an implicit account does not cost extra gas anymore #1771
+- Added more Manager_lambda scenarios to contract multisig integration tests #1724
+
+### Others
+- `@taquito-beacon-wallet` - Updated `@airgap/beacon-dapp` to version 3.1.4
+- `@taquito/local-forging` - Pure JS implementation #441
+
+
+## `@taquito/taquito` - Support new operation `increase_paid_storage` on the Contract API
+
+The `increase_paid_storage` operation allows increasing the paid storage of a smart contract by a specified bytes amount. The smart contract owner doesn't have to do it; any user can increase the storage. The operation is of interest for high-traffic dapps as it allows prepaying for storage and prevents transactions from failing because of an unpredictable storage burn.
+
+```typescript
+const Tezos = new TezosToolkit('https://kathmandunet.ecadinfra.com');
+
+const op = await Tezos.contract.increasePaidStorage({
+    amount: 5,
+    destination: 'contract'
+});
+
+- `amount` is the number of bytes we want to increase the paid storage
+- `destination` is the address of the smart contract we want to increase the paid storage
+```
+
+## `@taquito/local-forger` - Support the `increase_paid_storage` operation and the `Emit` instruction
+
+We added support to forge and parse the new operation kind `increase_paid_storage`. 
+
+We added support for the new Michelson instruction `Emit`, which can emit contract events when part of a contract script.
+
+## `@taquito/michel-codec` - Support EMIT instruction
+
+@taquito/michel-codec is responsible, among others, for validating Michelson code to ensure its correctness. The package now supports the new `EMIT` instruction.
+
+## `@taquito/taquito` - Replace `consumed_gas` with `consumed_milligas`
+
+In Kathmandu, the property `consumed_gas` that was previously deprecated in favor of `consumed_milligas` has been removed. 
+
+In Taquito (Contract API), the classes that extend the `Operation` class like `BatchOperation`,  `DelegateOperation`, `OriginationOperation`, `TransactionOperation`, and so on, have a `consumedGas` getter. We did an internal change to calculate the consumed gas based on the consumed milligas, so there is no breaking change for the users. We also implemented a new `consumedMilligas` getter which returns the consumed milligas. 
+
+On the wallet API side, the `WalletOperation` class has a `receipt` method that returns a `Receipt` object containing a `totalGas` property. It is now calculated based on the consumed milligas, and we added an additional `totalMilliGas` property.
+
+## `@taquito/rpc` - Support new properties/operations for Kathmandu
+
+Kathmandu brings new operation kinds that can be found in a block response. New interfaces representing the new operations have been added to the `OperationContents` and `OperationContentsAndResult` types of the RPC package. The new operation kinds are: `increase_paid_storage`, `vdf_revelation`.  There is also a new internal operation named `event`.
+
+The `DelegatesResponse` interface returned by the `getDelegates` method on the `RpcCLient` has the new properties `current_ballot`, `current_proposals` and `remaining_proposals`.
+
+The `ConstantsResponse` type returned by the `getConstants` method on the `RpcCLient` has the new properties `max_wrapped_proof_binary_size`, `nonce_revelation_threshold`, `vdf_difficulty`, `testnet_dictator`,`dal_parametric`, `sc_rollup_stake_amount`, `sc_rollup_commitment_period_in_blocks`, `sc_rollup_max_lookahead_in_blocks`, `sc_rollup_max_active_outbox_levels`, `sc_rollup_max_outbox_messages_per_level`.
+
+## `@taquito/rpc` - Add support for `run_script_view` endpoint
+
+We added a new method named `runScriptView` on the `RpcClient` class to simulate a contract view. The parameter and response types of the method are as follows:
+
+```
+RPCRunScriptViewParam = {
+  contract: string;
+  view: string;
+  input: MichelsonV1Expression;
+  unlimited_gas?: boolean;
+  chain_id: string;
+  source?: string;
+  payer?: string;
+  gas?: string;
+  unparsing_mode?: UnparsingModeEnum;
+  now?: string;
+  level?: string;
+};
+
+RunScriptViewResult = {
+  data: MichelsonV1Expression;
+};
+```
+
+## Sapling package 
+
+We implemented a package `@taquito/sapling` providing functionality for Sapling. For documentation, please refer to the following link: https://tezostaquito.io/docs/next/sapling
+
+We added a post-install script that fetches the z cash parameters required to initialize the sapling state. Excluding the files from the package avoids having an unsustainable bundle size.
+The files `saplingOutputParams.js` and `saplingSpendParams.js` will be created in the users `node_modules/@taquito/sapling` folder and avoid them having to download and inject those files.
+
+As the next steps for the sapling package, we will provide interfaces for the key providers, making it easier to generate the proof and produced signature from a remote signer or a ledger. We currently offer an `InMemorySpendingKey` that must be used appropriately, given your risk profile. We will be looking for integration with wallets as well. 
+
+## `@taquito/taquito` - Added support for the `transfer_ticket` operation
+
+The `transfer_ticket` operation allows transferring tickets from an implicit account to a smart contract. 
+
+```typescript
+const Tezos = new TezosToolkit('https://jakartanet.ecadinfra.com');
+
+const op = await Tezos.contract.transferTicket({
+    ticketContents: { "string": "foobar" },
+    ticketTy: { "prim": "string" } ,
+    ticketTicketer: 'KT1AL8we1Bfajn2M7i3gQM5PJEuyD36sXaYb',
+    ticketAmount: 5,
+    destination: KT1SUT2TBFPCknkBxLqM5eJZKoYVY6mB26Fg,
+    entrypoint: 'default',
+});
+
+- `ticketAmount` is the amount that you would like to transfer to the smart contract
+- `destination` is the address of the smart contract you would like to transfer the tickets to
+- `entrypoint` is the entrypoint of the smart contract
+- `ticketContents`, `ticketTy`, and `ticketTicketer` can be retrieved from the tx rollup client
+```
+
+## `@taquito/michelson-encoder` - Display contract storage properly when it contains a `ticket` inside a `map`
+
+We fixed a bug in the michelson-encoder package that prevented displaying the contract storage when it contained tickets inside a map. 
+
+## `@taquito/michelson-encoder` - `Schema.generateSchema()` fails for `sapling_transaction_deprecated`
+
+Support was missing for `sapling_transaction_deprecated` in the michelson-encoder package and has been added.
+
+## `@taquito/http-utils` - Added request info to the `HttpRequestFailed` error
+
+We added the Url and method to the `HttpRequestFailed` error message. This change will make it easier to diagnose timeout error, which was only returning `Request timed out after: 30000ms`.
+
+## `@taquito/taquito` - Retrieve contract addresses from batched operation
+
+Added a method named `getOriginatedContractAddresses` on the `BatchWalletOperation` and the `BatchOperation`, which returns an array of contract addresses deployed in the batch. If there is no origination operation, the array will be empty.
+
+## `@taquito/michelson-encoder` - Accept hex prefixed with 0x as well
+
+Taquito only accepted hex bytes without the 0x prefix. We added support for this format too.
+
+## `@taquito/taquito` - Use the new `run_script_view` endpoint to execute on chain views
+
+The execution of the on-chain views previously relied on the `helpers/scripts/run_code` RPC endpoint. Since there is a new dedicated RPC endpoint, we refactored the implementation to use it. This change makes the code simpler and reduces the number of calls to the RPC by two, as we don't need to retrieve the balance and storage of the contract to execute the view anymore. The refactor is internal and doesn't imply breaking changes to the APIs.
+
+## Added documentation feedback to the Taquito website
+
+We added a feedback component at the bottom of each documentation page. We encourage you to provide feedback. It will help us evaluate which pages are the most helpful and which could benefit from improvement.
+
+## `@taquito-beacon-wallet` - Updated `@airgap/beacon-dapp` to version 3.1.4
+
+We are now using the beacon-dapp's `getDAppClientInstance` method instead of the `new DAppClient`. This new method ensures that only one instance is created. The same cached instance is returned if called multiple times.
+
+## `@taquito/local-forging` - Pure JS implementation
+
+To accommodate users working in native mobile development, we added a separate pure JS bundle that can be imported. 
+The bundle wraps functions in the `@taquito/local-forging` package into a single variable called `taquito_local_forging`.
+To use the JS bundle for your project, download the zip file under `Assets` on the [release page](https://github.com/ecadlabs/taquito/releases).
+
+
+After that, copy the `.js` file and the `.map.js` file into your project.
+
+Example of how to use the `LocalForger` class in a simple HTML script tag:
+```
+<script type="text/javascript" src="/path/to/taquito_local_forging.js"></script>
+<script type="text/javascript">
+    var op = {...}
+    var forger = new taquito_local_forging.LocalForger();
+    var res = forger.forge(op);
+</script>
+```
+
+
 # Taquito v13.0.0
 
 **BREAKING CHANGES**
